@@ -1,0 +1,8 @@
+build/
+target/
+core/target/
+out_canopus/
+dist/
+*.canopus
+# Restored from bandauth_launcher.bin.b64 by build.rs at build time.
+resources/bandauth_launcher.bin
