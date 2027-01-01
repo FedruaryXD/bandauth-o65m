@@ -10,6 +10,16 @@ Steam Guard 五位验证码；条目在 AstroBox 的 BandAuth 管理器插件里
 和管理。模块 id 保持 `bandauth`、同步协议与上游一致，管理器插件
 无需修改即可连接本模块。
 
+## 下载与安装
+
+预编译包在
+[Releases](https://github.com/FedruaryXD/bandauth-o65m/releases)
+下载 `bandauth-<版本>.canopus`（附 `SHA256SUMS.txt` 可校验），
+通过 AstroBox / Canopus 的模块安装方式装到手表。条目在 AstroBox
+的 BandAuth 管理器插件里导入和管理；覆盖安装后启动器图标若未刷新，
+重启手表即可。包的二进制以 base64 文本存放在 `release/` 下，
+由 GitHub Actions 解码、校验 SHA-256 后发布为 Release 附件。
+
 ## 界面与性能
 
 界面是纯 Canopus Managed UI 声明式模式（`src/band.rs`）：首页分页条目
