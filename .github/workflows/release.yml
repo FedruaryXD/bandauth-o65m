@@ -1,1 +1,35 @@
-.github/workflows/release.yml
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ["release/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  VERSION: "1.2.7"
+  PACKAGE_SHA256: "63e96f0defb519104a80ee0f51e4768951f6fcb7d582abe9ce249d8a4bd62cd1"
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and verify package
+        run: |
+          base64 -d "release/bandauth-${VERSION}.canopus.b64" > "bandauth-${VERSION}.canopus"
+          echo "${PACKAGE_SHA256}  bandauth-${VERSION}.canopus" | sha256sum -c -
+          sha256sum "bandauth-${VERSION}.canopus" > SHA256SUMS.txt
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          ## BandAuth for o65m v${VERSION}
+          REDMI Watch 5 eSIM（o65m，固件 3.110.078）双重验证代码查看器，Canopus 原生应用。下载 bandauth-${VERSION}.canopus 通过 AstroBox / Canopus 安装，条目用 AstroBox 的 BandAuth 管理器插件导入。覆盖安装后图标未刷新请重启手表。SHA-256: ${PACKAGE_SHA256}。原作者：其核（qihe114514），特别感谢安龙。GPL-3.0-or-later。
+          EOF
+          if gh release view "v${VERSION}" >/dev/null 2>&1; then
+            gh release upload "v${VERSION}" "bandauth-${VERSION}.canopus" SHA256SUMS.txt --clobber
+            gh release edit "v${VERSION}" --title "BandAuth for o65m v${VERSION}" --notes-file notes.md
+          else
+            gh release create "v${VERSION}" "bandauth-${VERSION}.canopus" SHA256SUMS.txt --title "BandAuth for o65m v${VERSION}" --notes-file notes.md
+          fi
