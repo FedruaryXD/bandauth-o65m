@@ -80,9 +80,9 @@ CANOPUS_WERROR=1 "$CANOPUS_ROOT/target/release/canopus" build \
   --manifest Canopus.toml
 "$CANOPUS_ROOT/target/release/canopus" package \
   --manifest Canopus.toml \
-  --output dist/bandauth-1.3.2.canopus
+  --output dist/bandauth-1.3.4.canopus
 "$CANOPUS_ROOT/target/release/canopus" package verify \
-  dist/bandauth-1.3.2.canopus
+  dist/bandauth-1.3.4.canopus
 ```
 
 ## 许可证与署名
