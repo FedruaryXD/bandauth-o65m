@@ -26,6 +26,10 @@ fn restore_launcher_icon() {
     let encoded_path = Path::new("resources/bandauth_launcher.bin.b64");
     let icon_path = Path::new("resources/bandauth_launcher.bin");
     println!("cargo:rerun-if-changed={}", encoded_path.display());
+    // Also watch the generated file: if it is deleted (or never existed in
+    // a fresh checkout), cargo reruns this script and restores it instead
+    // of reusing a cached build-script run.
+    println!("cargo:rerun-if-changed={}", icon_path.display());
     let encoded = fs::read_to_string(encoded_path).expect("read launcher icon base64");
     let decoded = decode_base64(&encoded);
     assert_eq!(
